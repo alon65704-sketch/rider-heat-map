@@ -87,10 +87,6 @@ function initialLanguage() {
     const saved = localStorage.getItem(languageKey);
     if (saved === "en" || saved === "zh") return saved;
   } catch {}
-  for (const tag of navigator.languages || [navigator.language]) {
-    const base = tag.toLowerCase().split("-")[0];
-    if (base === "zh" || base === "en") return base;
-  }
   return "en";
 }
 let language = initialLanguage();
