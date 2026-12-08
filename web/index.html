@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffefa"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon192.png"><title data-i18n>Rider Heat Map</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="headerRow"><h1 data-i18n>Rider Heat Map</h1><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button></div></div><span id="gps" role="status" data-i18n>Connecting</span></header>
+<nav class="filterBar" aria-label="Temperature views"><span id="allCaption" data-i18n>All readings</span><button id="all" type="button" hidden><span id="activeMinimum"></span><span aria-hidden="true">×</span></button><button id="filter" type="button" aria-haspopup="dialog"><img src="filter.svg" alt=""><span data-i18n>Filter</span></button></nav>
+<section class="map" aria-label="Temperature map"><div id="atlas" aria-hidden="true" hidden><img alt="" draggable="false" src="roads.svg"></div><canvas id="map" aria-label="Temperature samples. Tap a point for its reading."></canvas><div id="pins"></div>
+<template id="clockTemplate"><span class="stopFlag" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5"/><path d="M9 5v4l2.8 1.6"/></svg><span class="stopText" hidden></span></span></template>
+<div id="mapLabel" class="tag" hidden></div><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div id="empty" class="empty"></div><button id="locate" class="locate" aria-label="Centre on current location"><img src="locate.svg" alt=""></button></section>
+<div class="legend"><span id="low">30°C</span><div aria-label="Blue for cooler temperatures, orange-red for hotter temperatures"><i></i><i></i><i></i><i></i><i></i></div><span id="high">38°C</span></div>
+<section id="reading" class="reading" aria-labelledby="place">
+<div class="temperatureMetric"><strong id="place">Current location</strong><span class="metricValue"><b id="temp">—</b><small>°C</small></span></div>
+<div class="humidityMetric"><span class="metricLabel" data-i18n>Humidity</span><span class="metricValue"><b id="hum">—</b><small>%</small></span></div>
+</section>
+<button id="mark" class="primary"><img src="mark.svg" alt="">Mark a waiting area</button>
+<button id="autoSettings" class="autoSettings" aria-haspopup="dialog"><span data-i18n>Stop detection</span> <span id="autoStatus">On · 3 min</span></button>
+<div class="foot"><span id="device"></span><span id="lamp"></span></div>
+<div class="foot coords" id="coords" hidden></div>
+<div id="note" role="status" hidden></div>
+</main>
+<dialog id="filterSheet" aria-labelledby="filterTitle"><form id="filterForm"><div class="row"><h2 data-i18n id="filterTitle">Temperature filter</h2><button type="button" id="closeFilter" class="close" aria-label="Close">×</button></div><div class="filterValue"><label data-i18n for="threshold">Minimum temperature</label><output id="thresholdValue" for="threshold">35°C</output></div>
+<div class="sliderRow"><button id="stepDown" type="button" aria-label="Lower minimum temperature">−</button><div class="rangeWrap"><input id="threshold" type="range" min="0" max="50" step="0.5" value="35"><div class="rangeEnds" aria-hidden="true"><span>0°C</span><span>50°C</span></div></div><button id="stepUp" type="button" aria-label="Raise minimum temperature">+</button></div><div class="actions"><button type="button" id="reset" data-i18n>Reset</button><button class="dark" id="apply" type="submit" data-i18n>Apply filter</button></div></form></dialog>
+<dialog id="markSheet"><form method="dialog"><div class="row"><h2 data-i18n>Mark a waiting area</h2><button class="close" value="cancel" aria-label="Close">×</button></div><p id="markCoord"></p><label data-i18n for="markName">Location note</label><input id="markName" maxlength="24" value="Waiting area"><div class="actions"><button id="reselect" type="button" data-i18n>Choose again</button><button id="confirm" class="dark" type="button" data-i18n>Save pin</button></div></form></dialog>
+<dialog id="detailSheet" aria-labelledby="detailTitle"><form method="dialog"><div class="row"><h2 data-i18n id="detailTitle">Location pin</h2><button class="close" aria-label="Close">×</button></div><p id="detailName"></p><div id="visitStats" hidden><div><span id="visitLabel"></span><strong id="visitDuration"></strong></div><div><span data-i18n>Air temperature during stop</span><strong id="visitTemp"></strong></div></div><p id="detailMeta" hidden></p><div class="actions"><button data-i18n>Keep pin</button><button id="deleteMark" type="button" data-i18n>Delete pin</button></div></form></dialog>
+<dialog id="autoSheet" aria-labelledby="autoTitle"><form id="autoForm">
+<div class="row"><h2 data-i18n id="autoTitle">Stop detection settings</h2><button type="button" id="closeAuto" class="close" aria-label="Close">×</button></div>
+<label class="switchRow"><input id="autoEnabled" type="checkbox"><span data-i18n>Automatically mark long stops</span></label>
+<label data-i18n for="stopMinutes">Minimum stop duration</label><div class="threshold"><input id="stopMinutes" type="number" inputmode="numeric" min="1" max="30" step="1" required><span data-i18n>min</span></div>
+<p data-i18n>A stop counts while GPS samples stay within 25 m of the starting point. Gaps restart the timer. Changes apply to saved samples.</p>
+<div class="actions"><button id="cancelAuto" type="button" data-i18n>Cancel</button><button class="dark" type="submit" data-i18n>Save settings</button></div></form></dialog>
+<script defer src="app.js"></script></body></html>
